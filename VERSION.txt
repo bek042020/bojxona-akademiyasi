@@ -1,0 +1,6 @@
+Bojxona Akademiyasi — 49-bob
+1.0.0
+Sana: 07.12.2026
+Manba commit: a8095ff06a91f8852123961429818a1fd75f09df
+36 avtomatik test muvaffaqiyatli.
+Tekshiruvlar: QA.md

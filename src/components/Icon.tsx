@@ -1,0 +1,40 @@
+import type { CSSProperties } from 'react';
+
+const paths: Record<string, string[]> = {
+  calculator: ['M5 2h14v20H5ZM8 6h8M8 11h1M15 11h1M8 15h1M15 15h1M8 19h1M15 19h1'],
+  layers: ['m12 3 10 5-10 5L2 8l10-5ZM2 12l10 5 10-5M2 16l10 5 10-5'],
+  home: ['M3 10 12 3l9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1Z'],
+  book: ['M12 5c-3-2-7-2-10-1v15c3-1 7-1 10 1 3-2 7-2 10-1V4c-3-1-7-1-10 1Z','M12 5v15'],
+  lab: ['M9 3h6M10 3v6L4 19a1.5 1.5 0 0 0 1.3 2h13.4a1.5 1.5 0 0 0 1.3-2L14 9V3','M8 14h8','M10 17h.01M14 19h.01'],
+  case: ['M4 7h16a1 1 0 0 1 1 1v12H3V8a1 1 0 0 1 1-1Z','M8 7V4h8v3M3 12c6 3 12 3 18 0M10 13v3h4v-3'],
+  quiz: ['M9 4H5v17h14V4h-4','M9 2h6v4H9z','M8 11l1 1 2-2M13 11h3M8 16l1 1 2-2M13 16h3'],
+  chart: ['M4 3v17h17M8 16v-5M13 16V6M18 16V9'],
+  search: ['M21 21l-5-5','M18 10a8 8 0 1 1-16 0 8 8 0 0 1 16 0Z'],
+  check: ['M5 12l4 4L19 6'],
+  close: ['M6 6l12 12M18 6 6 18'],
+  chevron: ['m9 5 7 7-7 7'],
+  down: ['m6 9 6 6 6-6'],
+  up: ['m6 15 6-6 6 6'],
+  clock: ['M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z','M12 7v5l3 2'],
+  scale: ['M12 3v18M6 21h12M3 7l9-3 9 3M4 7l-3 8h6L4 7ZM20 7l-3 8h6l-3-8Z'],
+  file: ['M14 2H5v20h14V7l-5-5Z','M14 2v6h5M8 12h8M8 16h8'],
+  shield: ['M12 2 3 6v6c0 5 9 10 9 10s9-5 9-10V6Z','m8 12 3 3 5-6'],
+  play: ['m9 5 11 7-11 7V5Z'],
+  info: ['M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0ZM12 11v6M12 7h.01'],
+  alert: ['M12 3 2 21h20L12 3ZM12 9v5M12 17h.01'],
+  refresh: ['M20 7V2M20 7h-5M4 17v5M4 17h5','M19 7a8 8 0 0 0-14-1M5 17a8 8 0 0 0 14 1'],
+  menu: ['M4 6h16M4 12h16M4 18h16'],
+  bookmark: ['M6 3h12v19l-6-4-6 4V3Z'],
+  target: ['M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z','M16 12a4 4 0 1 1-8 0 4 4 0 0 1 8 0Z','M12 12h.01'],
+  spark: ['m12 2 3 7 7 3-7 3-3 7-3-7-7-3 7-3 3-7Z'],
+  wallet: ['M20 7H4V4h15v3M4 7v14h17V7H4ZM16 12h5v5h-5v-5Z'],
+  user: ['M16 7a4 4 0 1 1-8 0 4 4 0 0 1 8 0ZM4 21v-2a8 8 0 0 1 16 0v2'],
+  external: ['M14 3h7v7M21 3l-9 9M10 3H3v18h18v-7'],
+  download: ['M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5'],
+  heart: ['M12 21 3 12a5.5 5.5 0 0 1 9-6 5.5 5.5 0 0 1 9 6l-9 9Z'],
+  calendar: ['M3 5h18v16H3ZM7 3v4M17 3v4M3 10h18'],
+  flag: ['M5 22V3c5-4 9 4 14 0v10c-5 4-9-4-14 0'],
+};
+export function Icon({name,size=20,className='',style}:{name:string;size?:number;className?:string;style?:CSSProperties}) {
+  return <svg className={className} width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.65" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" style={style}>{(paths[name]??paths.book).map((d,i)=><path key={i} d={d}/>)}</svg>;
+}
