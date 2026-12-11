@@ -1,166 +1,233 @@
-# Bojxona Akademiyasi — 49-bob
+# 🇺🇿 Customs Academy | Bojxona Akademiyasi
 
-O‘zbekiston Respublikasi Bojxona kodeksining **“Bojxona to‘lovlari summalarini qaytarish”** bobini mustaqil o‘rganish uchun interaktiv ta’lim sayti. Platforma 353–357-moddalar hamda ular havola qiladigan reeksport va reimport qoidalarini tushuntiradi.
+### Interactive Open-Source Platform for Learning Uzbekistan's Customs Legislation
 
-Loyiha **React + TypeScript + Vite + Tailwind CSS** asosida yaratilgan. Darslar, hisoblagichlar, mashqlar va testlar brauzerning o‘zida ishlaydi. Mahalliy nusxada akkaunt ochish, server bazasi, pullik API yoki API kaliti talab etilmaydi.
+**Customs Academy (Bojxona Akademiyasi)** is an educational technology project designed to make Uzbekistan's Customs Code more accessible, understandable, and practical for students, customs professionals, and individuals interested in international trade.
 
-## Tarkibi
+The project aims to combine legal education, interactive learning, practical case studies, and modern software technologies into one educational ecosystem.
 
-- 5 ta dars: maqsadlar, oddiy tushuntirish, qonun normasi, misol, mashq va nazorat savollari.
-- Ortiqcha summa, BHM chegarasi va qarzdorlik bo‘yicha hisoblagichlar.
-- Muddatni tanlash hamda qaytarish jarayonini tartiblash mashqlari.
-- 8 ta vaziyatli masala.
-- Har modul uchun 6 tadan, jami 30 ta savoldan iborat test banki.
-- Yakuniy testda har moduldan 3 tadan, jami 15 ta savol; savollar va javob variantlari aralashtiriladi.
-- Natijalar, o‘zlashtirish holati va davom ettirish imkoniyati.
-- Qidiriladigan atamalar va rasmiy manbalar.
+> **Our Mission:** Understand the Code. Analyze Real Cases. Strengthen Your Knowledge.
 
-Mazmuniy asos sifatida foydalanuvchining 20 slaydli taqdimoti va qonun matni o‘rganildi. Taqdimotdagi 120 − 100 = 20 mln so‘m misoli, 15 − 4 − 0,5 = 10,5 mln so‘m hisob-kitobi, besh moddali xarita, muddatlar va arizadan qaytarishgacha bo‘lgan jarayon interaktiv darslarga moslashtirildi. Huquqiy normalar Lex.uz bilan qayta solishtirildi.
+---
 
-## 1. Windowsda tayyor saytni ochish
+## 🎯 Project Objectives
 
-Bu eng qisqa yo‘l. Tayyor `dist` papkasi bilan **npm paketlarini o‘rnatish shart emas**.
+Customs Academy aims to:
 
-1. Arxivni oddiy papkaga to‘liq chiqaring, masalan: `D:\BojxonaAkademiyasi`.
-2. Kompyuterda **Node.js 22.13.0 yoki yangiroq** bo‘lsin. Rasmiy yuklab olish sahifasi: <https://nodejs.org/>. O‘rnatilgandan keyin ochiq terminalni yopib, qayta oching.
-3. `START_READY.cmd` faylini ikki marta bosing.
-4. Server tayyor bo‘lgach, sayt brauzerda ochiladi: <http://127.0.0.1:4173>.
-5. Saytdan foydalanayotganda terminal oynasini ochiq qoldiring. To‘xtatish uchun shu oynada `Ctrl+C` bosing.
+- Make Uzbekistan's Customs Code easier to understand.
+- Provide structured legal education.
+- Transform complex legal provisions into interactive lessons.
+- Develop practical legal reasoning skills.
+- Help students prepare for examinations.
+- Create an accessible digital knowledge base.
+- Encourage collaboration between developers, educators, and legal professionals.
 
-Tayyor server faqat shu kompyuterdagi `127.0.0.1:4173` manzilida ishlaydi. O‘quv funksiyalaridan internet bo‘lmaganida ham foydalanish mumkin; Lex.uz manbasini ochish uchun internet kerak.
+---
 
-`dist/index.html` faylini to‘g‘ridan-to‘g‘ri ikki marta bosish o‘rniga yuqoridagi ishga tushirish faylidan foydalaning: brauzer JavaScript modullarini mahalliy HTTP manzilidan yuklashi kerak.
+## 🚀 Planned Features
 
-### Buyruq orqali ochish
+### 📚 1. Customs Code Library
 
-PowerShell yoki CMDni loyiha papkasida oching:
+A structured digital library covering Uzbekistan's Customs Code.
 
-```powershell
-node --version
-node scripts/serve-built.mjs --open
-```
+Planned capabilities:
 
-Brauzerni avtomatik ochmasdan serverni ishga tushirish:
+- Navigation by sections, chapters, and articles.
+- Searching legal provisions.
+- Filtering legal information.
+- Bookmarking important articles.
+- Connecting related legal provisions.
+- Linking to official legal sources.
 
-```powershell
-node scripts/serve-built.mjs
-```
+### 🎓 2. Interactive Learning System
 
-## 2. Manba kodini tahrirlab ishlash
+An educational environment designed to teach customs legislation progressively.
 
-Loyihani VS Code yoki PyCharmda papka sifatida ochishingiz mumkin. Terminal ham loyiha papkasida bo‘lishi kerak.
+Planned capabilities:
 
-```powershell
-npm ci
-npm run dev
-```
+- Structured learning paths.
+- Beginner-to-advanced lessons.
+- Simplified legal explanations.
+- Practical examples.
+- Interactive exercises.
+- Personalized study progress.
 
-Terminal chiqargan **Local** manzilini brauzerda oching. Odatda bu `http://localhost:5173`; band bo‘lsa Vite boshqa portni tanlashi mumkin. Koddagi o‘zgarishlar brauzerga avtomatik uzatiladi.
+### 🧠 3. Knowledge Assessment
 
-Windowsda `START_DEV.cmd` fayli ham shu ishni bajaradi: `node_modules` bo‘lmasa `npm ci` bajaradi, so‘ng dasturchi serverini ishga tushirib brauzerni ochadi. Birinchi o‘rnatishda paketlarni olish uchun internet kerak.
+An assessment system designed to help learners evaluate their understanding.
 
-PowerShell `npm.ps1` bajarilishini cheklasa, Windowsning `.cmd` variantidan foydalaning:
+Planned capabilities:
 
-```powershell
-npm.cmd ci
-npm.cmd run dev
-```
+- Multiple-choice questions.
+- Legal reasoning exercises.
+- Practice examinations.
+- Knowledge tracking.
+- Explanations for incorrect answers.
 
-### Tekshirish va yangi build yaratish
+### ⚖️ 4. Practical Legal Case Simulator
 
-```powershell
-npm run check
-npm test
-npm run build
-```
+A learning environment where users can practice applying customs legislation to realistic situations.
 
-| Buyruq | Vazifasi |
-| --- | --- |
-| `npm ci` | Qulflangan versiyalar asosida paketlarni o‘rnatadi. |
-| `npm run dev` | Kod tahrirlash uchun Vite serverini ishga tushiradi. |
-| `npm run check` | TypeScript turlarini tekshiradi. |
-| `npm test` | Loyihadagi avtomatlashtirilgan testlarni bajaradi. |
-| `npm run build` | TypeScript tekshiruvidan keyin tayyor saytni `dist` papkasiga yig‘adi. |
-| `npm run preview` | Vite orqali tayyor buildni ko‘rsatadi; o‘rnatilgan paketlar kerak. |
-| `node scripts/serve-built.mjs` | Tayyor `dist` papkasini npm paketlarisiz, faqat Node.js bilan ochadi. |
+Planned topics:
 
-Kod yoki o‘quv ma’lumoti o‘zgartirilgach, `START_READY.cmd` eski `dist` nusxasini ko‘rsatadi. Yangilanishni unda ko‘rish uchun avval **`npm run build`** bajaring va sahifani yangilang.
+- Import and export procedures.
+- Customs valuation.
+- Customs payments.
+- Tariff preferences.
+- Customs declarations.
+- Legal responsibilities.
 
-## 3. Mazmunni qayerdan o‘zgartirish mumkin?
+### 🤖 5. AI-Powered Learning Assistant
 
-| Fayl | Mazmuni |
-| --- | --- |
-| `src/data/lessons.ts` | Beshta darsning maqsadi, tushuntirishi, tushunchalari, misoli va mashqi. |
-| `src/data/questions.ts` | Yakuniy test va dars nazorat savollarining banki. |
-| `src/data/cases.ts` | Vaziyatli masalalar, javob variantlari va yechimlar. |
-| `src/data/sources.ts` | Qonun normalari, rasmiy manba havolalari, tekshirilgan sana va atamalar. |
-| `src/data/types.ts` | Dars, savol, vaziyat va manbaning TypeScript tuzilmalari. |
-| `src/lib/calculations.ts` | Hisoblagichlarning hisoblash va tekshirish qoidalari. |
-| `src/lib/learning.ts` | O‘quv natijalari va testga oid yordamchi mantiq. |
-| `src/components/` | Sayt sahifalari va qayta ishlatiladigan interfeys qismlari. |
+An AI educational assistant designed to help students understand complex customs concepts.
 
-### Savol tahrirlash qoidalari
+Planned capabilities:
 
-Har savolning `id` qiymati takrorlanmasin. `module` qiymati 1–5 oralig‘ida bo‘lsin. `article` tegishli manbadagi modda raqamiga mos kelsin. `correctId` variantlardan birining `id` qiymatiga teng bo‘lishi kerak.
+- Explaining legal terminology.
+- Answering educational questions.
+- Providing interactive learning guidance.
+- Suggesting relevant learning materials.
+- Helping users analyze hypothetical legal cases.
 
-`explanation` umumiy yechimni, har bir variantdagi `reason` esa shu variant nega to‘g‘ri yoki noto‘g‘ri ekanini tushuntiradi. Javoblar tartibi aralashtirilgani sababli to‘g‘ri javobni ekrandagi o‘rniga qarab emas, barqaror `id` orqali belgilang.
+AI-generated explanations are intended for educational purposes and should be checked against official legal sources.
 
-Yakuniy test har moduldan 3 tadan savol tanlashi uchun har bir modulda kamida 3 ta savol saqlang. Hozirgi bankda har modul uchun 6 tadan savol mavjud. Ma’lumotlarni o‘zgartirgach, `npm run check`, `npm test` va `npm run build` buyruqlarini bajaring.
+### 📊 6. Personalized Learning Dashboard
 
-### Huquqiy matnni yangilash
+A personal dashboard designed to support individual learning progress.
 
-Asosiy manba — O‘zbekiston Respublikasining Bojxona kodeksi: <https://lex.uz/docs/-2876354>.
+Planned capabilities:
 
-Sayt mazmuni **2026-yil 7-dekabr** kuni Lex.uz bilan solishtirilgan. Keyingi qonunchilik o‘zgarishlari avtomatik yuklanmaydi. Qonun tahriri o‘zgarsa, avval rasmiy matnni tekshiring; so‘ng `sources.ts`, tegishli darslar, savollar, vaziyatlar va hisoblash qoidalarini birgalikda yangilang. Tekshirish sanasini faqat qayta tekshiruvdan keyin o‘zgartiring.
+- Learning statistics.
+- Knowledge assessments.
+- Progress tracking.
+- Study recommendations.
+- Revision reminders.
+- Learning goals.
 
-“Qonun normasi” asl norma bilan, “Oddiy tushuntirish” esa o‘quv talqini bilan ishlash uchun ajratilgan. Saytdagi to‘qima vaziyatlar **shartli o‘quv misollari** hisoblanadi.
+---
 
-## 4. Natijalar va davom ettirish
+## 🏗️ Project Status
 
-Natijalar **localStorage** orqali shu brauzerda saqlanadi. Darslar, bajarilgan mashqlar va test natijalari sahifa yangilanganda saqlanib qoladi. Davom ettirish tugmasi oldingi o‘quv joyiga qaytishga yordam beradi.
+**Status: Early Development**
 
-Saqlash brauzer va sayt manziliga bog‘liq. Masalan, `localhost:5173`, `127.0.0.1:4173` va joylashtirilgan sayt alohida natijalarga ega. Boshqa qurilma yoki brauzerga natijalar avtomatik ko‘chmaydi. Brauzerning sayt ma’lumotlari o‘chirilsa yoki maxfiy oyna yopilsa, natijalar yo‘qolishi mumkin.
+Customs Academy is being developed as an educational software project.
 
-“Mening natijalarim” bo‘limidagi qayta boshlash tugmasi tasdiqlash oynasini chiqaradi. O‘chirish faqat foydalanuvchi tasdiqlagach amalga oshiriladi.
+The current focus is on establishing the platform's foundation, organizing educational content, and developing interactive learning functionality.
 
-## 5. O‘quv hisoblagichlarining chegaralari
+The long-term goal is to create a comprehensive, accessible, and community-supported open-source educational platform.
 
-- BHMni foydalanuvchi o‘zi kiritadi. Mashqdagi raqamlar **amaldagi BHM qiymati** deb ko‘rsatilmaydi.
-- Barcha hisob qiymatlari bir xil valyutada bo‘lishi kerak.
-- Hisoblangan ortiqcha summa qaytarish huquqiga avtomatik kafolat bermaydi: huquqiy asos, muddat, dalillar va boshqa talablar ham tekshiriladi.
-- Rozilik bo‘lmasa, qarzdorlik ortiqcha mablag‘dan avtomatik chegirilmaydi. Bu qarzni bekor qilmaydi va summaning darhol to‘liq qaytarilishini kafolatlamaydi.
-- 10 ish kuni — qaror qabul qilish muddati. Sayt pul bankka tushadigan aniq sanani va’da qilmaydi va rasmiy bayramlar kalendari bo‘yicha huquqiy sana hisoblamaydi.
-- O‘quv platformasi davlat organiga ariza yubormaydi va haqiqiy bojxona hisobvaraqlariga ulanmaydi.
+---
 
-## 6. Tekshiruvlar
+## 🗺️ Development Roadmap
 
-Amalda bajarilgan tekshiruvlar, ularning natijalari va qolgan cheklovlar **`QA.md`** faylida qayd etiladi. Yuqoridagi buyruqlarni keltirishning o‘zi ularni bajarganlik haqidagi da’vo emas.
+### Phase 1 — Foundation
+- [ ] Establish project architecture.
+- [ ] Develop the initial user interface.
+- [ ] Create the Customs Code navigation system.
+- [ ] Organize the educational content structure.
 
-Windowsga mo‘ljallangan `.cmd` fayllar berilgan. Windowsda muammo chiqsa, xato matni va `node --version` natijasi sababni aniqlashga yordam beradi.
+### Phase 2 — Interactive Education
+- [ ] Develop structured lessons.
+- [ ] Implement interactive assessments.
+- [ ] Create a progress tracking system.
+- [ ] Build practical legal exercises.
 
-## 7. Tez-tez uchraydigan holatlar
+### Phase 3 — Advanced Features
+- [ ] Integrate an AI learning assistant.
+- [ ] Develop personalized learning recommendations.
+- [ ] Add advanced legal case simulations.
+- [ ] Improve accessibility and usability.
 
-**“node topilmadi”** — Node.js o‘rnatilganini tekshiring, so‘ng yangi terminal oynasini oching.
+### Phase 4 — Community Development
+- [ ] Expand educational materials.
+- [ ] Improve documentation.
+- [ ] Encourage community contributions.
+- [ ] Implement community feedback.
 
-**“dist/index.html topilmadi”** — arxivni to‘liq chiqaring. Faqat manba kodi mavjud bo‘lsa, `npm ci` va `npm run build` bajaring.
+---
 
-**“4173-port band”** — saytning oldingi terminali ochiq bo‘lsa, unda `Ctrl+C` bosing. Yoki <http://127.0.0.1:4173> manzilida avval ishga tushirilgan nusxadan foydalaning. Server mavjud jarayonni majburan to‘xtatmaydi.
+## 📖 Legal Sources
 
-**“O‘zgarish ko‘rinmayapti”** — tahrirlash uchun `npm run dev`dan foydalaning. Tayyor nusxa uchun qayta `npm run build` bajaring va brauzerni yangilang.
+The project focuses on the legislation of the Republic of Uzbekistan.
 
-**“Natijalar boshqa brauzerda yo‘q”** — saqlash mahalliy brauzerga bog‘liq; markaziy foydalanuvchi bazasi mavjud emas.
+Primary official legal information source:
 
-## Loyiha tuzilishi
+**LexUZ — National Database of Legislation of Uzbekistan**
 
-```text
-src/data/           Darslar, savollar, vaziyatlar, normalar va atamalar
-src/components/     Interfeys va sahifalar
-src/lib/            Hisoblash va o‘quv mantiqi
-public/             Statik resurslar
-tests/              Avtomatlashtirilgan tekshiruvlar
-scripts/            Tayyor saytni ochish yordamchisi
-dist/               Tayyor foydalaniladigan build
-START_READY.cmd     Windowsda tayyor saytni ochish
-START_DEV.cmd       Windowsda tahrirlash rejimini ochish
-QA.md               Amalda bajarilgan tekshiruvlar
-```
+https://lex.uz/docs/-2876354
+
+Legal provisions may change over time. The platform aims to distinguish official legal text from educational explanations.
+
+Users should verify current legal requirements through official sources.
+
+---
+
+## 👥 Target Audience
+
+Customs Academy is intended for:
+
+- Customs Institute students.
+- Law students.
+- Customs professionals.
+- International trade specialists.
+- Individuals studying customs legislation.
+- Educators and researchers.
+
+---
+
+## 🤝 Contributing
+
+Contributions from the open-source community are welcome.
+
+Developers, educators, and legal professionals can contribute by:
+
+1. Reporting software bugs.
+2. Suggesting improvements.
+3. Improving documentation.
+4. Developing educational features.
+5. Reviewing educational materials.
+6. Improving accessibility.
+7. Submitting pull requests.
+
+### Contribution Workflow
+
+1. Fork the repository.
+2. Create a new development branch.
+3. Make your changes.
+4. Test your improvements.
+5. Submit a pull request.
+
+Contributions should respect applicable laws, intellectual property rights, and project standards.
+
+---
+
+## 🔒 Security
+
+Please do not commit API keys, passwords, personal information, or other sensitive credentials.
+
+Security issues should be reported privately to the project maintainer.
+
+---
+
+## 🌍 Vision
+
+Our long-term vision is to create a modern, accessible, and intelligent educational ecosystem for learning customs legislation.
+
+By combining technology, legal knowledge, and interactive education, Customs Academy aims to support the development of practical legal skills and improve access to specialized educational resources.
+
+---
+
+## ⭐ Support the Project
+
+If you find this project useful, consider:
+
+- Giving the repository a GitHub star.
+- Sharing the project with interested learners.
+- Suggesting improvements.
+- Contributing code or documentation.
+
+Together, we can make legal education more accessible.
+
+---
+
+**Customs Academy — Understand. Analyze. Learn.**
